@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЗОЛОТОЙ НАВОЗ — премиальное органическое удобрение</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brown-dark:#241407;
+    --brown:#3d2410;
+    --brown-light:#6b4423;
+    --gold:#e8b84b;
+    --gold-bright:#ffd166;
+    --green:#6b8f3d;
+    --cream:#f3e6cf;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--brown-dark);
+    color:var(--cream);
+    font-family:'Manrope',sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Bebas Neue',sans-serif;
+    letter-spacing:1px;
+    line-height:0.95;
+  }
+
+  /* ---------- floating sparkle particles ---------- */
+  .sparkles{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
+  .sparkle{
+    position:absolute;
+    width:6px;height:6px;
+    background:var(--gold-bright);
+    border-radius:50%;
+    opacity:0.7;
+    animation:fall linear infinite;
+    box-shadow:0 0 8px var(--gold-bright);
+  }
+  @keyframes fall{
+    0%{transform:translateY(-10vh) translateX(0) rotate(0deg);opacity:0;}
+    10%{opacity:0.8;}
+    100%{transform:translateY(110vh) translateX(40px) rotate(360deg);opacity:0;}
+  }
+
+  /* ---------- marquee ---------- */
+  .marquee{
+    background:var(--gold);
+    color:var(--brown-dark);
+    font-family:'Bebas Neue',sans-serif;
+    font-size:22px;
+    padding:10px 0;
+    white-space:nowrap;
+    overflow:hidden;
+    position:relative;
+    z-index:5;
+    border-top:3px solid var(--brown-dark);
+    border-bottom:3px solid var(--brown-dark);
+  }
+  .marquee-track{
+    display:inline-block;
+    animation:scroll-left 18s linear infinite;
+  }
+  .marquee span{margin:0 24px;}
+  @keyframes scroll-left{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-50%);}
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:relative;
+    z-index:5;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:24px 6vw;
+  }
+  .logo{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:26px;
+    color:var(--gold-bright);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .logo-badge{
+    width:34px;height:34px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--gold-bright), var(--green) 70%);
+    animation:spin 6s linear infinite;
+    box-shadow:0 0 16px rgba(232,184,75,0.6);
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  nav a{
+    color:var(--cream);
+    text-decoration:none;
+    font-size:14px;
+    font-weight:700;
+    margin-left:28px;
+    opacity:0.8;
+    transition:opacity 0.2s, color 0.2s;
+  }
+  nav a:hover{opacity:1;color:var(--gold-bright);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    z-index:3;
+    min-height:88vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px 6vw 80px;
+  }
+  .blob{
+    position:absolute;
+    border-radius:44% 56% 62% 38% / 45% 40% 60% 55%;
+    filter:blur(2px);
+    opacity:0.9;
+    animation:morph 8s ease-in-out infinite, drift 12s ease-in-out infinite;
+  }
+  .blob1{
+    width:260px;height:220px;
+    background:radial-gradient(circle at 30% 30%, #5b3a1c, #241407 75%);
+    top:8%; left:6%;
+    animation-delay:0s, 0s;
+  }
+  .blob2{
+    width:180px;height:180px;
+    background:radial-gradient(circle at 40% 30%, var(--green), #35460f 75%);
+    bottom:10%; right:8%;
+    animation-delay:1s, 2s;
+  }
+  @keyframes morph{
+    0%,100%{border-radius:44% 56% 62% 38% / 45% 40% 60% 55%;}
+    50%{border-radius:60% 40% 30% 70% / 50% 60% 40% 50%;}
+  }
+  @keyframes drift{
+    0%,100%{transform:translateY(0) rotate(0deg);}
+    50%{transform:translateY(-24px) rotate(8deg);}
+  }
+  .eyebrow{
+    color:var(--gold-bright);
+    font-weight:800;
+    font-size:13px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    margin-bottom:18px;
+    opacity:0;
+    animation:reveal 0.8s ease forwards 0.1s;
+  }
+  .hero h1{
+    font-size:clamp(56px, 11vw, 148px);
+    color:var(--cream);
+    opacity:0;
+    animation:reveal 0.9s ease forwards 0.3s;
+  }
+  .hero h1 .accent{
+    background:linear-gradient(100deg, var(--gold-bright), var(--green) 80%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    display:inline-block;
+    animation:reveal 0.9s ease forwards 0.3s, shine 4s linear infinite 1.2s;
+    background-size:200% auto;
+  }
+  @keyframes shine{
+    to{background-position:200% center;}
+  }
+  .hero p{
+    max-width:560px;
+    font-size:18px;
+    color:var(--cream);
+    opacity:0;
+    margin-top:22px;
+    animation:reveal 0.9s ease forwards 0.5s;
+  }
+  @keyframes reveal{
+    from{opacity:0; transform:translateY(24px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .cta-row{
+    display:flex;
+    gap:16px;
+    margin-top:36px;
+    opacity:0;
+    animation:reveal 0.9s ease forwards 0.7s;
+  }
+  .btn{
+    font-family:'Manrope',sans-serif;
+    font-weight:800;
+    font-size:15px;
+    padding:16px 30px;
+    border-radius:100px;
+    border:none;
+    cursor:pointer;
+    transition:transform 0.25s cubic-bezier(.34,1.56,.64,1), box-shadow 0.25s;
+  }
+  .btn-primary{
+    background:var(--gold-bright);
+    color:var(--brown-dark);
+    box-shadow:0 0 0 rgba(255,209,102,0.6);
+    animation:pulse 2.2s ease-in-out infinite;
+  }
+  .btn-primary:hover{transform:scale(1.08) rotate(-1deg);}
+  @keyframes pulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(255,209,102,0.5);}
+    50%{box-shadow:0 0 0 14px rgba(255,209,102,0);}
+  }
+  .btn-ghost{
+    background:transparent;
+    color:var(--cream);
+    border:2px solid var(--brown-light);
+  }
+  .btn-ghost:hover{border-color:var(--gold-bright); color:var(--gold-bright); transform:translateY(-3px);}
+
+  /* ---------- section generic ---------- */
+  section{position:relative;z-index:3;padding:100px 6vw;}
+  .section-label{
+    color:var(--green);
+    font-weight:800;
+    font-size:13px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    margin-bottom:12px;
+  }
+  .section-title{
+    font-size:clamp(36px,6vw,64px);
+    margin-bottom:50px;
+    max-width:700px;
+  }
+  .reveal-on-scroll{
+    opacity:0;
+    transform:translateY(40px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal-on-scroll.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- product cards ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+    gap:24px;
+  }
+  .card{
+    background:linear-gradient(160deg, var(--brown), var(--brown-dark));
+    border:1px solid rgba(232,184,75,0.15);
+    border-radius:20px;
+    padding:32px 26px;
+    transition:transform 0.35s cubic-bezier(.2,.8,.3,1.3), border-color 0.3s, box-shadow 0.3s;
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{
+    content:'';
+    position:absolute;
+    top:-40%;left:-40%;
+    width:180%;height:180%;
+    background:radial-gradient(circle, rgba(232,184,75,0.12), transparent 60%);
+    opacity:0;
+    transition:opacity 0.4s;
+  }
+  .card:hover{
+    transform:translateY(-10px) rotate(-0.6deg);
+    border-color:var(--gold-bright);
+    box-shadow:0 20px 40px rgba(0,0,0,0.4);
+  }
+  .card:hover::before{opacity:1;}
+  .card-icon{
+    width:52px;height:52px;
+    border-radius:14px;
+    background:var(--green);
+    display:flex;align-items:center;justify-content:center;
+    font-size:24px;
+    margin-bottom:18px;
+    animation:wobble 3s ease-in-out infinite;
+  }
+  @keyframes wobble{
+    0%,100%{transform:rotate(0deg);}
+    50%{transform:rotate(8deg);}
+  }
+  .card h3{font-size:30px;color:var(--gold-bright);margin-bottom:8px;}
+  .card p{font-size:15px;color:var(--cream);opacity:0.85;margin-bottom:18px;}
+  .price{font-size:26px;font-weight:800;color:var(--cream);}
+  .price span{font-size:14px;opacity:0.6;font-weight:500;}
+
+  /* ---------- stats ---------- */
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:20px;
+    text-align:center;
+  }
+  .stat-num{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(48px,8vw,80px);
+    color:var(--gold-bright);
+  }
+  .stat-label{font-size:14px;opacity:0.75;text-transform:uppercase;letter-spacing:1px;}
+
+  /* ---------- testimonials ---------- */
+  .testi{
+    background:var(--brown);
+    border-radius:20px;
+    padding:28px;
+    border-left:4px solid var(--green);
+  }
+  .testi p{font-size:16px;margin-bottom:16px;font-style:italic;}
+  .testi-name{font-weight:800;color:var(--gold-bright);font-size:14px;}
+
+  /* ---------- CTA ---------- */
+  .cta-section{
+    text-align:center;
+    background:radial-gradient(circle at 50% 30%, var(--brown), var(--brown-dark) 70%);
+    border-radius:32px;
+    margin:0 6vw 100px;
+    padding:90px 6vw;
+    position:relative;
+    overflow:hidden;
+  }
+  .cta-section h2{font-size:clamp(40px,7vw,88px);margin-bottom:20px;}
+
+  footer{
+    position:relative;z-index:3;
+    text-align:center;
+    padding:40px;
+    color:var(--brown-light);
+    font-size:13px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="sparkles" id="sparkles"></div>
+
+<header>
+  <div class="logo"><span class="logo-badge"></span>ЗОЛОТОЙ НАВОЗ</div>
+  <nav>
+    <a href="#produkt">Продукция</a>
+    <a href="#otzyvy">Отзывы</a>
+    <a href="#zakaz">Заказать</a>
+  </nav>
+</header>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>100% ОРГАНИКА</span><span>★</span><span>ВЫДЕРЖКА 2 ГОДА</span><span>★</span><span>ДОСТАВКА ПО ВСЕЙ СТРАНЕ</span><span>★</span><span>БЕЗ ХИМИИ</span><span>★</span>
+    <span>100% ОРГАНИКА</span><span>★</span><span>ВЫДЕРЖКА 2 ГОДА</span><span>★</span><span>ДОСТАВКА ПО ВСЕЙ СТРАНЕ</span><span>★</span><span>БЕЗ ХИМИИ</span><span>★</span>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="eyebrow">Премиальное органическое удобрение №1</div>
+  <h1>ЧЁРНОЕ<br><span class="accent">ЗОЛОТО</span> ЗЕМЛИ</h1>
+  <p>Мы превращаем самый недооценённый ресурс планеты в топливо для вашего урожая. Настоящий, выдержанный, пахучий — в хорошем смысле — навоз.</p>
+  <div class="cta-row">
+    <button class="btn btn-primary">Заказать тонну →</button>
+    <button class="btn btn-ghost">Как это работает</button>
+  </div>
+</section>
+
+<section id="produkt">
+  <div class="section-label">Ассортимент</div>
+  <h2 class="section-title reveal-on-scroll">Три сорта, один результат — буйный рост</h2>
+  <div class="grid">
+    <div class="card reveal-on-scroll">
+      <div class="card-icon">🌱</div>
+      <h3>Стандарт</h3>
+      <p>Классика жанра. Коровий, выдержанный полгода, готов к грядке.</p>
+      <div class="price">2 500 ₽ <span>/ тонна</span></div>
+    </div>
+    <div class="card reveal-on-scroll">
+      <div class="card-icon">🐐</div>
+      <h3>Премиум</h3>
+      <p>Козий помёт двойной ферментации. Для тех, кто требует большего от почвы.</p>
+      <div class="price">4 200 ₽ <span>/ тонна</span></div>
+    </div>
+    <div class="card reveal-on-scroll">
+      <div class="card-icon">👑</div>
+      <h3>Гранд Резерв</h3>
+      <p>Выдержка 2 года в дубовых буртах. Сомелье органики одобряют.</p>
+      <div class="price">7 900 ₽ <span>/ тонна</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="stats reveal-on-scroll">
+    <div>
+      <div class="stat-num">14 000</div>
+      <div class="stat-label">тонн продано</div>
+    </div>
+    <div>
+      <div class="stat-num">98%</div>
+      <div class="stat-label">повторных заказов</div>
+    </div>
+    <div>
+      <div class="stat-num">312</div>
+      <div class="stat-label">довольных фермеров</div>
+    </div>
+    <div>
+      <div class="stat-num">0</div>
+      <div class="stat-label">синтетики</div>
+    </div>
+  </div>
+</section>
+
+<section id="otzyvy">
+  <div class="section-label">Отзывы</div>
+  <h2 class="section-title reveal-on-scroll">Что говорят наши клиенты</h2>
+  <div class="grid">
+    <div class="testi reveal-on-scroll">
+      <p>«Помидоры выросли размером с арбуз. Соседи спрашивают, что за секрет — говорю правду, но не верят.»</p>
+      <div class="testi-name">— Николай, Тамбовская область</div>
+    </div>
+    <div class="testi reveal-on-scroll">
+      <p>«Заказал Гранд Резерв — запах, конечно, есть, но урожай капусты окупил всё с лихвой.»</p>
+      <div class="testi-name">— Ирина, фермерское хозяйство «Восход»</div>
+    </div>
+    <div class="testi reveal-on-scroll">
+      <p>«Доставили быстро, без пересортицы. Теперь беру только у них.»</p>
+      <div class="testi-name">— Пётр, садовое товарищество</div>
+    </div>
+  </div>
+</section>
+
+<section id="zakaz">
+  <div class="cta-section reveal-on-scroll">
+    <h2>Земля скажет спасибо</h2>
+    <p style="max-width:480px;margin:0 auto 32px;opacity:0.85;">Оставьте заявку — перезвоним в течение часа и подберём сорт под вашу культуру.</p>
+    <button class="btn btn-primary">Оставить заявку</button>
+  </div>
+</section>
+
+<footer>
+  © 2026 «Золотой навоз». Выращено с любовью, доставлено с уважением к вашему носу.
+</footer>
+
+<script>
+  // sparkle particles
+  const container = document.getElementById('sparkles');
+  const count = 28;
+  for(let i=0;i<count;i++){
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.animationDuration = (8 + Math.random()*10) + 's';
+    s.style.animationDelay = (Math.random()*10) + 's';
+    s.style.width = s.style.height = (3 + Math.random()*5) + 'px';
+    container.appendChild(s);
+  }
+
+  // scroll reveal
+  const els = document.querySelectorAll('.reveal-on-scroll');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); }
+    });
+  }, {threshold:0.15});
+  els.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
